@@ -1,0 +1,21 @@
+# config/config.yaml
+
+app:
+  env: "dev"            # 环境: dev, test, prod
+  port: ":8080"         # 服务端口
+  domain: "http://localhost:8080/" # 短链接生成的域名前缀
+  worker_num: 3         # 消费者协程数量
+  log_queue_size: 2000      # 管道缓冲大小
+  log_batch_size: 100       # 批量写入的大小
+  log_flush_interval: "2s"  # 强制写入的时间间隔
+
+mysql:
+  dsn: "root:123456@tcp(127.0.0.1:3306)/shortener?charset=utf8mb4&parseTime=True&loc=Local"
+  max_idle: 10          # 最大空闲连接数
+  max_open: 100         # 最大打开连接数
+
+redis:
+  addr: "127.0.0.1:6379"
+  password: ""
+  db: 0
+  pool_size: 100
